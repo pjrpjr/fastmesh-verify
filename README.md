@@ -13,9 +13,10 @@ in one call:
 ## Install
 
 ```bash
-pip install capcheck            # or: pipx install capcheck
+pip install git+https://github.com/pjrpjr/fastmesh-verify
+# PyPI package pending; use the GitHub install for now
 # from source:
-git clone <this repo> && cd fastmesh-verify && pip install -e .
+git clone https://github.com/pjrpjr/fastmesh-verify && cd fastmesh-verify && pip install -e .
 ```
 
 Zero runtime dependencies. Python 3.9+.
