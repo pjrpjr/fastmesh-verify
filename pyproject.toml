@@ -1,0 +1,13 @@
+[project]
+name = "capcheck"
+version = "0.1.0"
+description = "Verify AI capacity before you pay for it: alive/dead, latency, model coverage, settlement-ready reports."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.scripts]
+capcheck = "capcheck.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
