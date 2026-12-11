@@ -13,7 +13,7 @@ in one call:
 ## Install
 
 ```bash
-pip install git+https://github.com/pjrpjr/fastmesh-verify
+pip install git+https://github.com/pjrpjr/fastmesh-verify@v0.1.0
 # PyPI package pending; use the GitHub install for now
 # from source:
 git clone https://github.com/pjrpjr/fastmesh-verify && cd fastmesh-verify && pip install -e .
