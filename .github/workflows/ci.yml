@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install
+        run: pip install -e .
+      - name: cli help
+        run: capcheck --help
+      - name: dead key returns exit 2 (contract test)
+        run: |
+          set +e
+          capcheck key --kind gemini --key invalid-test-key --json > out.json
+          code=$?
+          set -e
+          echo "exit=$code"
+          cat out.json
+          test "$code" = "2"
+          python -c "import json;d=json.load(open('out.json'));assert d['alive'] is False;assert d['status']>0"
+      - name: batch + report
+        run: |
+          printf '%s\n' '{"kind":"gemini","key":"invalid-a","label":"a"}' '{"kind":"openai","key":"invalid-b","base":"https://api.openai.com/v1","label":"b"}' > keys.jsonl
+          set +e; capcheck batch keys.jsonl; set -e
+          capcheck report keys.jsonl.result.jsonl
